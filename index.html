@@ -1394,6 +1394,18 @@
                 <button class="btn btn-sm btn-outline" id="clearStorageBtn" data-testid="clear-storage-btn">Clear All</button>
               </div>
               <div id="storageResult" data-testid="storage-result" class="result-display" style="margin-top: 0.5rem"></div>
+              <details id="storageIsolationExercise" style="margin-top: 0.75rem">
+                <summary>Practice: reload, second tab, or fresh context?</summary>
+                <p style="margin: 0.5rem 0">Use a disposable test profile and an invented key, never account data.</p>
+                <ol style="padding-left: 1.25rem">
+                  <li>Enter <code>qa-example</code> in Key and press Get. Expect “not found” in a fresh context.</li>
+                  <li>Set its value to <code>sample-marker</code>. Reload the page, enter the key again, and press Get. Expect the saved value.</li>
+                  <li>Open this page in a second tab of the same browser context. Get the key again; the same-origin value should still be there.</li>
+                  <li>Open the page in a new Playwright <a href="https://playwright.dev/docs/browser-contexts">browser context</a> or a separate browser profile. Get the key; expect “not found” again.</li>
+                </ol>
+                <p style="margin: 0.5rem 0">For an optional manual run in a separate remote Chrome desktop, enter this public page's URL in the <a href="https://cloudbrowser.tv/browser-sandbox">Cloudbrowser browser sandbox</a> and start a guest session. End it when finished. This checks an independent visitor profile, not another browser engine.</p>
+                <p style="margin: 0.5rem 0">The exercise changes only test data in your own browser. A reload is not a fresh profile; neither is a second tab in the same context. Close the disposable profile when done rather than using Clear All on a profile with other data.</p>
+              </details>
             </div>
           </div>
         </div>
